@@ -236,7 +236,7 @@ section,#precio,#dentro,#como,#faq{scroll-margin-top:80px}
 /* ===== CONFIGURA AQUÍ ===== */
 const SITE = {
   app: 'https://www.kimberlytg.com/reset90-app/', // dirección del planner con login
-  buy: ''                                         // enlace de pago (Hotmart u otro). Vacío = lleva a la sección de precio
+  buy: 'https://pay.hotmart.com/D109167182J?off=srgp1bzs'                                         // enlace de pago (Hotmart u otro). Vacío = lleva a la sección de precio
 };
 document.querySelectorAll('[data-app]').forEach(a => a.href = SITE.app);
 if (SITE.buy) document.querySelectorAll('[data-buy]').forEach(a => { a.href = SITE.buy; a.rel = 'noopener'; });
