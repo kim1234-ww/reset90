@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reset 90 · Tu planner para empezar 2027</title>
-<meta name="description" content="Un plan de 90 días, del 1 de enero al 31 de marzo, para ordenar tu dinero, tu cuerpo, tu mente y tu casa. Planner web en español.">
+<title>Reset 90 — The 2027 Edition · Plataforma de planificación de 90 días</title>
+<meta name="description" content="RESET 90 — The 2027 Edition: un 90-day planner interactivo en español para tu 2027. Test inicial, Mandala de 64 acciones, habit tracking y goal setting en las 8 áreas de tu vida. Sin descargas: entra desde tu móvil o computadora.">
+<meta property="og:title" content="RESET 90 — The 2027 Edition">
+<meta property="og:description" content="No es otro PDF. Es tu plataforma personal de 90 días para convertir tus intenciones de 2027 en acciones.">
+<meta property="og:image" content="https://www.kimberlytg.com/reset90/m-hoy.jpg">
+<meta name="theme-color" content="#eef0f5">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -129,23 +133,47 @@ section,#precio,#dentro,#como,#faq{scroll-margin-top:80px}
   footer .btn{width:100%;justify-content:center}
 }
 @media(max-width:360px){.top .btn-ghost{display:none}.hero h1{font-size:34px}}
+[hidden]{display:none!important}
+/* edición 2027 */
+.ed{display:inline-flex;align-items:center;gap:10px;font:700 12.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.75);border:1.5px solid #fff;padding:9px 16px;border-radius:30px;margin:0 0 18px}
+.ed i{width:8px;height:8px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 4px rgba(201,70,124,.18)}
+.phone{position:relative;width:min(300px,78vw);aspect-ratio:600/1300;margin:0 auto;border-radius:44px;padding:12px;background:#11131c;box-shadow:0 40px 90px rgba(29,34,51,.32),inset 0 0 0 2px #2b2f3d}
+.phone::before{content:"";position:absolute;top:20px;left:50%;width:88px;height:24px;margin-left:-44px;border-radius:20px;background:#11131c;z-index:2}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;background:#eef0f5}
+.phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .8s}
+.phone .scr img.on{opacity:1}
+.ptabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+.ptabs button{font:600 13px Inter,sans-serif;padding:8px 14px;border-radius:20px;border:1.5px solid #fff;background:rgba(255,255,255,.6);cursor:pointer;color:var(--ink)}
+.ptabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.nots{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px}
+.nots li{display:flex;gap:12px;align-items:center;font-size:17px}.nots li b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fde7ef;color:var(--rose);flex:none;font-size:15px}
+.devs{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.devs span{padding:8px 14px;border-radius:20px;background:rgba(255,255,255,.7);border:1.5px solid #fff;font-size:15px;font-weight:600}
+.bar3{display:flex;gap:10px;align-items:center;font:600 clamp(22px,3vw,30px)/1 Fraunces,serif;margin-top:8px}.bar3 em{color:var(--rose);font-style:italic;font-weight:400}
+.feat{padding:24px}.feat h3{font-size:21px;margin:10px 0 6px}.feat p{margin:0;color:var(--mut);font-size:15.5px}.feat .ic{font-size:26px}
+.count{display:inline-flex;gap:8px;margin:14px 0 0;justify-content:center}.count span{min-width:62px;padding:8px 6px;border-radius:14px;background:rgba(255,255,255,.75);border:1.5px solid #fff}.count b{display:block;font:600 24px/1 Fraunces,serif}.count small{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.noinst{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#f5f0fb;border-radius:16px;padding:14px 16px;margin:16px 0 0;font-size:14.5px;color:var(--ink)}
+.seo{max-width:760px;margin:0 auto;text-align:center;color:var(--mut);font-size:15px}
+@media(max-width:900px){.plat{grid-template-columns:1fr;gap:32px}.plat .phone{order:-1}}
+@media(max-width:600px){.ed{font-size:11px;letter-spacing:.1em;padding:8px 12px}.count span{min-width:54px}.count b{font-size:20px}}
 
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#">Reset <em>90</em></a>
-  <nav><a class="btn btn-ghost hide" href="#dentro">Qué incluye</a><a class="btn btn-ghost" data-app href="#">Entrar</a><a class="btn btn-main" data-buy href="#precio">Quiero mi Reset</a></nav>
+  <nav><a class="btn btn-ghost hide" href="#plataforma">Cómo funciona</a><a class="btn btn-ghost" data-app href="#">Entrar</a><a class="btn btn-main" data-buy href="#precio">Quiero mi acceso</a></nav>
 </div></header>
 
 <main>
 <div class="wrap hero">
   <div class="rv">
-    <p class="kick">Tu planner para empezar 2027</p>
-    <h1>90 días para ordenar <em>toda tu vida</em></h1>
-    <p class="lead">Del 1 de enero al 31 de marzo. Dinero, alimentación, mente, cuerpo, hogar y metas, en un solo planner web en español que te dice qué hacer cada día.</p>
-    <div class="cta"><a class="btn btn-main" data-buy href="#precio">Empezar mi Reset 90</a><a class="btn btn-ghost" href="#dentro">Ver qué incluye</a></div>
-    <p class="note">🎄 Regalo de Navidad: <b>11 USD</b> <s>22 USD</s> (≈ 38.500 COP) hasta el 31 de diciembre</p>
+    <p class="ed"><i></i>Reset 90 — The 2027 Edition</p>
+    <h1>Este año, no hagas otra lista. <em>Activa un sistema.</em></h1>
+    <p class="lead">No necesitas empezar 2027 con una lista de propósitos que abandonarás en febrero. Necesitas un sistema que convierta tus intenciones en acciones durante los próximos 90 días. RESET 90 es una plataforma web interactiva para planificar y trabajar las 8 áreas de tu vida, desde tu móvil o tu computadora.</p>
+    <div class="cta"><a class="btn btn-main" data-buy href="#precio">Quiero mi RESET 90</a><a class="btn btn-ghost" href="#plataforma">Ver la plataforma</a></div>
+    <p class="note" data-promo>✨ Precio de lanzamiento: <b><span data-p="now">17</span> USD</b> <s>22 USD</s> (≈ <span data-p="cop">59.500</span> COP) hasta el 31 de diciembre de 2026</p>
+    <p class="note" data-regular hidden>Edición 2027 · <b>22 USD</b> (≈ 77.000 COP) · pago único</p>
   </div>
   <div class="shot rv">
     <img class="s1" src="hoy-claro.jpg" alt="Pantalla Hoy del planner: tareas del día, progreso, enfoque y cómo te sientes">
@@ -154,8 +182,36 @@ section,#precio,#dentro,#como,#faq{scroll-margin-top:80px}
   </div>
 </div>
 
+<section id="plataforma"><div class="wrap plat">
+  <div class="rv">
+    <p class="ed"><i></i>Not another PDF</p>
+    <h2 style="font-size:clamp(34px,4.5vw,52px)">Tu plataforma personal <em>de reset</em></h2>
+    <p style="color:var(--mut);margin:16px 0 0">RESET 90 ya está desarrollado y listo para usar. Compras tu acceso, entras desde tu navegador y empiezas a organizar tus próximos 90 días.</p>
+    <ul class="nots">
+      <li><b>✕</b>No es un PDF ni una plantilla que tengas que descargar</li>
+      <li><b>✕</b>No tienes que instalar códigos ni configurar herramientas</li>
+      <li><b>✕</b>No necesitas buscar nada en App Store ni Google Play</li>
+    </ul>
+    <p style="margin:0;font-weight:600">Funciona en el navegador de:</p>
+    <div class="devs"><span>📱 Tu teléfono</span><span>💻 Tu computadora o laptop</span><span>📲 Tu tablet</span></div>
+    <p style="color:var(--mut);margin:0 0 6px;font-size:16px">Está pensada para usarse desde el celular. Si quieres, puedes añadir un acceso directo a la pantalla de inicio y abrirla como una app web.</p>
+    <p class="bar3">Buy. <em>Access.</em> Reset.</p>
+  </div>
+  <div class="rv">
+    <div class="phone" aria-label="Demostración de la plataforma en un teléfono"><div class="scr" id="pscr">
+      <img class="on" src="m-hoy.jpg" alt="Pantalla Hoy en el móvil: plan del día y progreso" width="600" height="1300">
+      <img src="m-vision.jpg" alt="Visión 2027 con el Mandala de metas en modo oscuro" width="600" height="1300" loading="lazy">
+      <img src="m-semana.jpg" alt="Mi semana con tareas por día y momento" width="600" height="1300" loading="lazy">
+      <img src="m-dinero.jpg" alt="Dinero: fondo de emergencia en modo oscuro" width="600" height="1300" loading="lazy">
+      <img src="m-comida.jpg" alt="Alimentación: métricas y gustos para crear tu menú" width="600" height="1300" loading="lazy">
+    </div></div>
+    <div class="ptabs" id="ptabs"><button class="on">Hoy</button><button>Visión 2027</button><button>Mi semana</button><button>Dinero</button><button>Alimentación</button></div>
+    <p class="note" style="text-align:center">Capturas reales de la plataforma en un teléfono, con datos de ejemplo.</p>
+  </div>
+</div></section>
+
 <section id="como"><div class="wrap">
-  <div class="sec-h rv"><h2>Así <em>funciona</em></h2><p>Tres pasos y empiezas el año con un plan que se adapta a ti.</p></div>
+  <div class="sec-h rv"><h2>Así <em>funciona</em></h2><p>Tres pasos para pasar de la intención a la acción.</p></div>
   <div class="grid g3">
     <div class="glass card rv"><div class="num">1</div><h3>Haz tu test</h3><p>3 minutos para conocerte: tus áreas a mejorar, tu situación con el dinero y tu gran meta para el 31 de marzo.</p></div>
     <div class="glass card rv"><div class="num">2</div><h3>Llena tu Mandala</h3><p>Una meta en el centro, 8 áreas y 64 acciones concretas. Tu visión 2027 convertida en pasos.</p></div>
@@ -163,17 +219,29 @@ section,#precio,#dentro,#como,#faq{scroll-margin-top:80px}
   </div>
 </div></section>
 
+<section id="diferente"><div class="wrap">
+  <div class="sec-h rv"><h2>Lo que un planner normal <em>no hace por ti</em></h2><p>Un cuaderno espera a que lo llenes. RESET 90 te guía, se adapta a tus respuestas y registra tu avance.</p></div>
+  <div class="grid g3">
+    <div class="glass feat rv"><span class="ic">🧭</span><h3>Test inicial personalizado</h3><p>Tus áreas prioritarias, tu situación con el dinero y tu gran meta. Con tus respuestas se ajustan tu enfoque, tu fondo de emergencia y tu presupuesto.</p></div>
+    <div class="glass feat rv"><span class="ic">🎯</span><h3>Mandala de 64 acciones</h3><p>Una meta en el centro, 8 áreas y 8 acciones por área, repartidas en las tres fases del reset: Limpiar, Construir y Sostener.</p></div>
+    <div class="glass feat rv"><span class="ic">📈</span><h3>Hábitos y objetivos</h3><p>Rueda de hábitos de 21 días, retos de 7 días, metas de ahorro con su progreso y revisión semanal.</p></div>
+    <div class="glass feat rv"><span class="ic">🗓️</span><h3>Planificación de 90 días</h3><p>Tu plan del día, tu semana con tareas que arrastras entre días y la vista completa de tus 90 días.</p></div>
+    <div class="glass feat rv"><span class="ic">🌸</span><h3>8 áreas de vida organizadas</h3><p>Cada área con sus propias herramientas, en un solo lugar en vez de diez apps y libretas distintas.</p></div>
+    <div class="glass feat rv"><span class="ic">✨</span><h3>Digital e interactiva</h3><p>Modo claro y oscuro, guías la primera vez que abres cada sección y un michi que celebra cada logro.</p></div>
+  </div>
+</div></section>
+
 <section id="dentro"><div class="wrap">
-  <div class="sec-h rv"><h2>Todo tu reset, <em>en un solo lugar</em></h2><p>Ocho áreas de vida con guías, retos y seguimiento para cada una.</p></div>
+  <div class="sec-h rv"><h2>Las 8 áreas de tu vida, <em>en un solo sistema</em></h2><p>Herramientas concretas para cada área, no frases bonitas.</p></div>
   <div class="grid g4">
-    <div class="glass area rv"><b><i class="dot" style="background:#9cc59a"></i>Dinero</b><span>Fondo de emergencia, deudas, suscripciones y compras emocionales. En €, $ o COP.</span></div>
-    <div class="glass area rv"><b><i class="dot" style="background:#f0b77e"></i>Alimentación</b><span>Tus métricas, menú semanal según tus gustos y lista de la compra.</span></div>
-    <div class="glass area rv"><b><i class="dot" style="background:#e79ab8"></i>Mente</b><span>Journal, respiración guiada y un registro de cómo te sientes.</span></div>
-    <div class="glass area rv"><b><i class="dot" style="background:#8fb0e6"></i>Cuerpo</b><span>Movimiento, sueño e hidratación con objetivos diarios.</span></div>
-    <div class="glass area rv"><b><i class="dot" style="background:#c9a27e"></i>Hogar</b><span>Tablero mensual editable, 30 días de orden y zonas de la casa.</span></div>
-    <div class="glass area rv"><b><i class="dot" style="background:#f0d36e"></i>Relaciones</b><span>Pequeñas acciones para cuidar a quien quieres.</span></div>
-    <div class="glass area rv"><b><i class="dot" style="background:#7cc9b9"></i>Trabajo</b><span>Bloques de trabajo profundo y temporizador de enfoque.</span></div>
-    <div class="glass area rv"><b><i class="dot" style="background:#b9a3e0"></i>Crecimiento</b><span>Hábitos con la rueda de 21 días y revisión semanal.</span></div>
+    <div class="glass area rv"><b><i class="dot" style="background:#9cc59a"></i>Finanzas y dinero</b><span>Fondo de emergencia, plan de deudas, suscripciones, compras emocionales y metas de ahorro. En €, $ o COP.</span></div>
+    <div class="glass area rv"><b><i class="dot" style="background:#f0b77e"></i>Salud y alimentación</b><span>Tus métricas, menú semanal con snack según tus gustos, ayuno intermitente opcional y lista de la compra.</span></div>
+    <div class="glass area rv"><b><i class="dot" style="background:#8fb0e6"></i>Cuerpo y bienestar</b><span>Plan de movimiento editable, sueño de la semana, hidratación y tu ciclo.</span></div>
+    <div class="glass area rv"><b><i class="dot" style="background:#e79ab8"></i>Mentalidad</b><span>Journal de 3 preguntas, respiración guiada, una afirmación distinta cada día y registro de ánimo.</span></div>
+    <div class="glass area rv"><b><i class="dot" style="background:#f0d36e"></i>Relaciones</b><span>Las personas que importan, tiempo de calidad y tus límites por escrito.</span></div>
+    <div class="glass area rv"><b><i class="dot" style="background:#c9a27e"></i>Hogar</b><span>Tareas del mes por semanas, reto de 30 días ordenando y limpieza por zonas.</span></div>
+    <div class="glass area rv"><b><i class="dot" style="background:#7cc9b9"></i>Trabajo y productividad</b><span>Objetivos del trimestre, proyectos, bloques de trabajo profundo y temporizador de enfoque.</span></div>
+    <div class="glass area rv"><b><i class="dot" style="background:#b9a3e0"></i>Crecimiento personal</b><span>Libros, cursos, práctica de idiomas y lo que aprendes cada semana.</span></div>
   </div>
 </div></section>
 
@@ -198,48 +266,74 @@ section,#precio,#dentro,#como,#faq{scroll-margin-top:80px}
 
 <section id="precio"><div class="wrap">
   <div class="glass price rv">
-    <p class="xmas">🎄 Regalo de Navidad · 50% de descuento</p>
-    <h2>Tu Reset <em>90</em></h2>
-    <p class="old"><s>22 USD</s></p>
-    <div class="amt">11 USD</div>
-    <p class="cop">≈ 38.500 COP <s>≈ 77.000 COP</s></p>
-    <p style="color:var(--mut);margin:0">Pago único · acceso a toda la edición 2027</p>
-    <p class="deadline">Precio de Navidad hasta el 31 de diciembre. Desde el 1 de enero vuelve a 22 USD.</p>
+    <p class="xmas" data-promo>Oferta de lanzamiento · Edición 2027</p>
+    <p class="ed" style="margin:0 0 10px"><i></i>The 2027 Edition</p>
+    <h2>RESET <em>90</em></h2>
+    <p class="old" data-promo><s>22 USD</s></p>
+    <div class="amt"><span data-p="now">17</span> USD</div>
+    <p class="cop">≈ <span data-p="cop">59.500</span> COP <s data-promo>≈ 77.000 COP</s></p>
+    <p style="color:var(--mut);margin:0">Pago único · acceso a la plataforma de la edición 2027</p>
+    <p class="deadline" data-promo>Precio de lanzamiento hasta el 31 de diciembre de 2026. Después, 22 USD.</p>
+    <div class="count" data-promo id="count" aria-live="off"></div>
     <ul>
-      <li>Planner web completo con las 8 áreas</li>
-      <li>Test inicial y plan adaptado a ti</li>
-      <li>Mandala de metas y camino de 90 días</li>
-      <li>Fondo de emergencia, deudas y menú semanal</li>
-      <li>Modo claro y oscuro, en móvil y ordenador</li>
+      <li>Plataforma web interactiva con las 8 áreas de tu vida</li>
+      <li>Test inicial que personaliza tu plan</li>
+      <li>Mandala de metas con 64 acciones y camino de 90 días</li>
+      <li>Seguimiento de hábitos, retos, ahorro y revisión semanal</li>
+      <li>En tu móvil, tablet o computadora, en modo claro u oscuro</li>
     </ul>
-    <a class="btn btn-main" data-buy href="#" style="width:100%;justify-content:center">Comprar mi acceso</a>
-    <p class="note">Tras el pago te llega un correo para crear tu contraseña.</p>
+    <a class="btn btn-main" data-buy href="#" style="width:100%;justify-content:center">Comprar mi acceso a RESET 90</a>
+    <p class="noinst"><span>💡</span><span><b>Sin descargas ni instalación.</b> Tras el pago te llega un correo para crear tu contraseña y entras directamente desde el navegador de tu móvil o computadora.</span></p>
   </div>
 </div></section>
 
 <section id="faq"><div class="wrap" style="max-width:800px">
   <div class="sec-h rv"><h2>Preguntas <em>frecuentes</em></h2></div>
-  <details class="glass rv"><summary>¿Cómo recibo el acceso?</summary><p>Después de pagar te llega un correo con un enlace. Lo abres, creas tu contraseña y ya estás dentro. A partir de ahí entras con tu correo y contraseña.</p></details>
-  <details class="glass rv"><summary>¿Necesito descargar algo?</summary><p>No. Es una web: funciona en el navegador del móvil, la tablet o el ordenador. Puedes añadirla a la pantalla de inicio del móvil.</p></details>
-  <details class="glass rv"><summary>¿Cuándo empiezo?</summary><p>El reset va del 1 de enero al 31 de marzo de 2027. Puedes entrar antes para hacer tu test y preparar tu Mandala.</p></details>
-  <details class="glass rv"><summary>¿Mis datos son privados?</summary><p>Sí. Cada cuenta solo ve sus propios datos. Las respuestas sobre tu dinero y tu salud no las ve nadie más.</p></details>
+  <details class="glass rv"><summary>¿Es un PDF o una plantilla?</summary><p>No. RESET 90 es una plataforma web interactiva, ya desarrollada y lista para usar. No descargas plantillas, no instalas códigos y no tienes que configurar nada.</p></details>
+  <details class="glass rv"><summary>¿Cómo accedo después de pagar?</summary><p>Te llega un correo con un enlace. Lo abres, creas tu contraseña y ya estás dentro. A partir de ahí entras en kimberlytg.com/reset90-app con tu correo y tu contraseña.</p></details>
+  <details class="glass rv"><summary>¿Tengo que descargar una app?</summary><p>No. No es una app de App Store ni de Google Play: funciona en el navegador de tu teléfono, tablet o computadora. Si quieres, puedes añadir un acceso directo a la pantalla de inicio del móvil para abrirla como una app web. Necesitas conexión a internet para usarla.</p></details>
+  <details class="glass rv"><summary>¿Puedo usarla en varios dispositivos?</summary><p>Sí. Tus datos se guardan en tu cuenta, así que puedes empezar en el móvil y seguir en la computadora.</p></details>
+  <details class="glass rv"><summary>¿Cuándo empiezan mis 90 días y cuánto dura el acceso?</summary><p>Tu compra te da acceso a la plataforma de la edición 2027. El reset de esta edición va del 1 de enero al 31 de marzo de 2027, y puedes entrar desde ya para hacer tu test y preparar tu Mandala. Si te unes más tarde, la plataforma te muestra en qué día del reset estamos y todas las herramientas funcionan desde el primer día que entras.</p></details>
+  <details class="glass rv"><summary>¿Mis datos son privados?</summary><p>Sí. Cada cuenta solo ve sus propios datos. Tus respuestas sobre dinero y salud no las ve nadie más.</p></details>
   <details class="glass rv"><summary>¿Qué pasa en 2028?</summary><p>Habrá una edición 2028 actualizada. Tu acceso actual es para la edición 2027.</p></details>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <p><a class="btn btn-main" data-buy href="#precio">Empezar mi Reset 90</a></p>
-  <p>© 2026 Reset 90 · <a href="privacidad.html">Privacidad</a><a data-app href="#">Entrar al planner</a></p>
+  <p class="seo">RESET 90 — The 2027 Edition es un <i>90-day planner</i> y <i>2027 goal planner</i> en español: <i>goal setting</i>, <i>habit tracking</i> y <i>personal development</i> en una sola plataforma web.</p>
+  <p><a class="btn btn-main" data-buy href="#precio">Quiero mi RESET 90</a></p>
+  <p>© 2026 Reset 90 · <a href="privacidad.html">Privacidad</a><a data-app href="#">Entrar a la plataforma</a></p>
 </div></footer>
 
 <script>
 /* ===== CONFIGURA AQUÍ ===== */
 const SITE = {
-  app: 'https://www.kimberlytg.com/reset90-app/', // dirección del planner con login
-  buy: 'https://pay.hotmart.com/D109167182J?off=srgp1bzs'                                         // enlace de pago (Hotmart u otro). Vacío = lleva a la sección de precio
+  app: 'https://www.kimberlytg.com/reset90-app/',                 // dirección de la plataforma con login
+  promoEnd: '2026-12-31T23:59:59-05:00',                           // fin del precio de lanzamiento (hora de Colombia)
+  promo: { usd: 17, cop: '59.500', buy: 'https://pay.hotmart.com/D109167182J?off=srgp1bzs' }, // oferta de lanzamiento en Hotmart
+  regular: { usd: 22, cop: '77.000', buy: 'https://pay.hotmart.com/D109167182J?off=hxi8ctjf' } // precio base en Hotmart
 };
+const END = new Date(SITE.promoEnd), isPromo = () => Date.now() < END;
+const applyPrice = () => {
+  const p = isPromo() ? SITE.promo : SITE.regular;
+  document.querySelectorAll('[data-p="now"]').forEach(e => e.textContent = p.usd);
+  document.querySelectorAll('[data-p="cop"]').forEach(e => e.textContent = p.cop);
+  document.querySelectorAll('[data-promo]').forEach(e => e.hidden = !isPromo());
+  document.querySelectorAll('[data-regular]').forEach(e => e.hidden = isPromo());
+  document.querySelectorAll('[data-buy]').forEach(a => { a.href = p.buy; a.rel = 'noopener'; });
+};
+applyPrice();
 document.querySelectorAll('[data-app]').forEach(a => a.href = SITE.app);
-if (SITE.buy) document.querySelectorAll('[data-buy]').forEach(a => { a.href = SITE.buy; a.rel = 'noopener'; });
+const cd = document.getElementById('count');
+const tickC = () => { const ms = END - Date.now(); if (ms <= 0) { applyPrice(); return; }
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+  cd.innerHTML = [[d, 'días'], [h, 'horas'], [m, 'min']].map(([v, l]) => `<span><b>${v}</b><small>${l}</small></span>`).join(''); };
+if (isPromo()) { tickC(); setInterval(tickC, 30000); }
+/* demostración en el teléfono */
+const shots = [...document.querySelectorAll('#pscr img')], tabs = [...document.querySelectorAll('#ptabs button')]; let si = 0, auto;
+const show = i => { si = i; shots.forEach((s, k) => s.classList.toggle('on', k === i)); tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-pressed', k === i); }); };
+tabs.forEach((t, k) => t.onclick = () => { show(k); clearInterval(auto); });
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) auto = setInterval(() => show((si + 1) % shots.length), 3200);
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.rv').forEach(e => io.observe(e));
 </script>
