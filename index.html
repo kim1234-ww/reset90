@@ -172,8 +172,8 @@ section,#precio,#dentro,#como,#faq{scroll-margin-top:80px}
     <h1>Este año, no hagas otra lista. <em>Activa un sistema.</em></h1>
     <p class="lead">No necesitas empezar 2027 con una lista de propósitos que abandonarás en febrero. Necesitas un sistema que convierta tus intenciones en acciones durante los próximos 90 días. RESET 90 es una plataforma web interactiva para planificar y trabajar las 8 áreas de tu vida, desde tu móvil o tu computadora.</p>
     <div class="cta"><a class="btn btn-main" data-buy href="#precio">Quiero mi RESET 90</a><a class="btn btn-ghost" href="#plataforma">Ver la plataforma</a></div>
-    <p class="note" data-promo>✨ Precio de lanzamiento: <b><span data-p="now">17</span> USD</b> <s>22 USD</s> (≈ <span data-p="cop">59.500</span> COP) hasta el 31 de diciembre de 2026</p>
-    <p class="note" data-regular hidden>Edición 2027 · <b>22 USD</b> (≈ 77.000 COP) · pago único</p>
+    <p class="note" data-promo>✨ Precio de lanzamiento: <b><span data-p="now">17</span> USD</b> <s>22 USD</s><span data-loc hidden> (≈ <span data-p="loc"></span>)</span> hasta el 31 de diciembre de 2026</p>
+    <p class="note" data-regular hidden>Edición 2027 · <b>22 USD</b><span data-loc hidden> (≈ <span data-p="loc"></span>)</span> · pago único</p>
   </div>
   <div class="shot rv">
     <img class="s1" src="hoy-claro.jpg" alt="Pantalla Hoy del planner: tareas del día, progreso, enfoque y cómo te sientes">
@@ -271,7 +271,7 @@ section,#precio,#dentro,#como,#faq{scroll-margin-top:80px}
     <h2>RESET <em>90</em></h2>
     <p class="old" data-promo><s>22 USD</s></p>
     <div class="amt"><span data-p="now">17</span> USD</div>
-    <p class="cop">≈ <span data-p="cop">59.500</span> COP <s data-promo>≈ 77.000 COP</s></p>
+    <p class="cop" data-loc hidden>≈ <span data-p="loc"></span> <s data-promo>≈ <span data-p="locold"></span></s></p><p class="note" data-loc hidden style="margin:0 0 10px">Referencia aproximada: Hotmart te cobra en tu moneda al pagar.</p>
     <p style="color:var(--mut);margin:0">Pago único · acceso a la plataforma de la edición 2027</p>
     <p class="deadline" data-promo>Precio de lanzamiento hasta el 31 de diciembre de 2026. Después, 22 USD.</p>
     <div class="count" data-promo id="count" aria-live="off"></div>
@@ -310,14 +310,22 @@ section,#precio,#dentro,#como,#faq{scroll-margin-top:80px}
 const SITE = {
   app: 'https://www.kimberlytg.com/reset90-app/',                 // dirección de la plataforma con login
   promoEnd: '2026-12-31T23:59:59-05:00',                           // fin del precio de lanzamiento (hora de Colombia)
-  promo: { usd: 17, cop: '59.500', buy: 'https://pay.hotmart.com/D109167182J?off=srgp1bzs' }, // oferta de lanzamiento en Hotmart
-  regular: { usd: 22, cop: '77.000', buy: 'https://pay.hotmart.com/D109167182J?off=hxi8ctjf' } // precio base en Hotmart
+  promo: { usd: 17, buy: 'https://pay.hotmart.com/D109167182J?off=srgp1bzs' }, // oferta de lanzamiento en Hotmart
+  regular: { usd: 22, buy: 'https://pay.hotmart.com/D109167182J?off=hxi8ctjf' } // precio base en Hotmart
 };
+/* moneda local aproximada: € en Europa (zona euro), COP en Colombia; si no, solo USD */
+const RATES = { EUR: 0.92, COP: 3500 };
+const LOCAL = () => { const langs = (navigator.languages || [navigator.language || '']).join(' '), tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+  const EZ = /-(ES|FR|DE|IT|PT|NL|BE|AT|IE|FI|GR|LU|SK|SI|EE|LV|LT|MT|CY|HR)\b/i;
+  const cur = /-CO\b/i.test(langs) || tz === 'America/Bogota' ? 'COP' : EZ.test(langs) || /^Europe\/(Madrid|Paris|Berlin|Rome|Lisbon|Amsterdam|Brussels|Vienna|Dublin|Helsinki|Athens|Luxembourg|Bratislava|Ljubljana|Tallinn|Riga|Vilnius|Malta|Zagreb)|^Atlantic\/Canary/.test(tz) ? 'EUR' : null;
+  if (!cur) return null;
+  return usd => cur === 'COP' ? new Intl.NumberFormat('es-CO').format(Math.round(usd * RATES.COP / 500) * 500) + ' COP' : Math.round(usd * RATES.EUR) + ' €'; };
 const END = new Date(SITE.promoEnd), isPromo = () => Date.now() < END;
 const applyPrice = () => {
   const p = isPromo() ? SITE.promo : SITE.regular;
   document.querySelectorAll('[data-p="now"]').forEach(e => e.textContent = p.usd);
-  document.querySelectorAll('[data-p="cop"]').forEach(e => e.textContent = p.cop);
+  const lc = LOCAL(); document.querySelectorAll('[data-loc]').forEach(e => e.hidden = !lc);
+  if (lc) { document.querySelectorAll('[data-p="loc"]').forEach(e => e.textContent = lc(p.usd)); document.querySelectorAll('[data-p="locold"]').forEach(e => e.textContent = lc(SITE.regular.usd)); }
   document.querySelectorAll('[data-promo]').forEach(e => e.hidden = !isPromo());
   document.querySelectorAll('[data-regular]').forEach(e => e.hidden = isPromo());
   document.querySelectorAll('[data-buy]').forEach(a => { a.href = p.buy; a.rel = 'noopener'; });
